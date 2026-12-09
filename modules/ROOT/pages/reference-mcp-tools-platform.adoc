@@ -267,25 +267,25 @@ See xref:getting-started-platform.adoc[Get Started with MuleSoft Platform MCP Se
 
 .7+s|Scanners
 |<<create-scanner,create_scanner>>
-|manage:exchange
+|Exchange Administrator (`manage:exchange`)
 
 |<<list-scanner-deltas,list_scanner_deltas>>
-|manage:exchange
+|Exchange Administrator (`manage:exchange`)
 
 |<<list-scanner-providers,list_scanner_providers>>
-|manage:exchange
+|Exchange Administrator (`manage:exchange`)
 
 |<<list-scanner-runs,list_scanner_runs>>
-|manage:exchange
+|Exchange Administrator (`manage:exchange`)
 
 |<<test-scanner-connection,test_scanner_connection>>
-|manage:exchange
+|Exchange Administrator (`manage:exchange`)
 
 |<<trigger-scanner-run,trigger_scanner_run>>
-|manage:exchange
+|Exchange Administrator (`manage:exchange`)
 
 |<<update-scanner,update_scanner>>
-|manage:exchange
+|Exchange Administrator (`manage:exchange`)
 
 .7+s|Secrets Manager
 |<<check-secret,check_secret>>
@@ -1006,7 +1006,7 @@ Create a Salesforce Agentforce scanner.
 |Parameter |Description |Required
 
 |`auth_fields`
-|Optional authentication fields. Only `tenantRelationshipId` is accepted (object).
+|Optional authentication fields. Only `tenantRelationshipId`, returned by `list_scanner_providers`, is accepted (object).
 |No
 
 |`name`
@@ -1014,7 +1014,7 @@ Create a Salesforce Agentforce scanner.
 |No
 
 |`organization_id`
-|Organization ID that owns the scanner (string).
+|Organization ID (string). The organization is determined by the signed-in session.
 |No
 
 |`provider`
@@ -1026,6 +1026,8 @@ Create a Salesforce Agentforce scanner.
 |No
 
 |===
+
+NOTE: Hourly schedules aren't supported.
 
 .Example request
 [source,json]
@@ -3809,7 +3811,7 @@ Summarize what a scanner discovered since a specific timestamp.
 |Yes
 
 |`organization_id`
-|Organization ID that owns the scanner (string).
+|Organization ID (string). The organization is determined by the signed-in session.
 |No
 
 |===
@@ -3884,7 +3886,7 @@ List scanners in an organization with their last run, schedule, status, and numb
 |Parameter |Description |Required
 
 |`organization_id`
-|Organization ID to query (string).
+|Organization ID (string). The organization is determined by the signed-in session.
 |No
 
 |`provider_id`
@@ -5455,7 +5457,7 @@ Test the Salesforce Agentforce scanner connection before creating it.
 |Parameter |Description |Required
 
 |`auth_fields`
-Optional authentication fields. Only `tenantRelationshipId` is accepted (object).
+Optional authentication fields. Only `tenantRelationshipId`, returned by `list_scanner_providers`, is accepted (object).
 |No
 
 |`provider`
@@ -5509,11 +5511,11 @@ Start a scanner run immediately. Returns `started` `true` when a new run is queu
 |Parameter |Description |Required
 
 |`scanner_id`
-|Scanner ID to run (string).
+|Scanner ID returned by `list_scanner_runs` (string).
 |Yes
 
 |`organization_id`
-|Organization ID that owns the scanner (string).
+|Organization ID (string). The organization is determined by the signed-in session.
 |No
 
 |===
@@ -5548,7 +5550,7 @@ Rename a scanner or change its schedule to run by day, week, or month.
 |Parameter |Description |Required
 
 |`scanner_id`
-|Scanner ID to update (string).
+|Scanner ID returned by `list_scanner_runs` (string).
 |Yes
 
 |`new_name`
@@ -5556,7 +5558,7 @@ Rename a scanner or change its schedule to run by day, week, or month.
 |No
 
 |`schedule_unit`
-|Schedule interval. Supported values are `day`, `week`, and `month` (string).
+|Schedule interval. Supported values are `day`, `week`, and `month`; hourly schedules aren't supported (string).
 |No
 
 |`schedule_at`
@@ -5568,7 +5570,7 @@ Rename a scanner or change its schedule to run by day, week, or month.
 |No
 
 |`organization_id`
-|Organization ID that owns the scanner (string).
+|Organization ID (string). The organization is determined by the signed-in session.
 |No
 
 |===
