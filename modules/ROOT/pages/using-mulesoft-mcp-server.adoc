@@ -21,7 +21,7 @@ Before you get started, make sure you meet these prerequisites.
 . In the Anypoint Code Builder activity bar (or similar location in your IDE), click the agent icon image:af-acb-dev-agent-icon.png["",18,18].
 . In the prompt field, describe your agent network, including the brokers, agents, MCP servers, and LLMs you want to connect. MuleSoft Vibes does the rest.
 
-For example, consider this prompt entered using the agent's xref:anypoint-code-builder::a4d-get-started.adoc#plan-and-act-modes[Plan mode]: `Create a new agent network project called "Employee Onboarding." Add HR agent and CRM agent.`
+For example, consider this prompt entered with xref:anypoint-code-builder::mulesoft-vibes.adoc#plan-and-act-modes[Plan] turned on: `Create a new agent network project called "Employee Onboarding." Add HR agent and CRM agent.`
 
 The agent asks for `projectPath`, which is a required parameter for the xref:reference-mcp-tools.adoc#create-agent-network-project[`create_agent_network_project`] tool. 
 
