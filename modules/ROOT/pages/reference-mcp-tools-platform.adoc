@@ -5457,7 +5457,7 @@ Test the Salesforce Agentforce scanner connection before creating it.
 |Parameter |Description |Required
 
 |`auth_fields`
-Optional authentication fields. Only `tenantRelationshipId`, returned by `list_scanner_providers`, is accepted (object).
+|Optional authentication fields. Only `tenantRelationshipId`, returned by `list_scanner_providers`, is accepted (object).
 |No
 
 |`provider`
