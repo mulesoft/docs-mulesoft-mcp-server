@@ -407,6 +407,12 @@ In your connected app:
 
 Download https://code.visualstudio.com/[VS Code].
 
+== Connect to Microsoft Copilot
+
+Use the MuleSoft plugin to get access to the full capabilities of MuleSoft Platform MCP Server from Microsoft Copilot Chat and Copilot Cowork.
+
+For guidance, see xref:agent-fabric::teams-integrate.adoc#mulesoft-plugin[Connect Microsoft Copilot to the MuleSoft Platform MCP Server].
+
 == Troubleshooting
 
 Resolve authentication and connection issues with these troubleshooting steps.
