@@ -33,7 +33,7 @@ See xref:getting-started-platform.adoc[Get Started with MuleSoft Platform MCP Se
 |<<select-active-provider,select_active_provider>>
 |read:organization
 
-.8+s|API Management
+.10+s|API Management
 |<<list-apis,list_apis>>
 |read:exchange
 
@@ -42,6 +42,12 @@ See xref:getting-started-platform.adoc[Get Started with MuleSoft Platform MCP Se
 
 |<<list-provider-gateways,list_provider_gateways>>
 |read:organization, read:managedgateways
+
+|<<create-api-instance,create_api_instance>>
+|read:exchange, manage:api_configuration, deploy:api_configuration
+
+|<<register-api,register_api>>
+|edit:exchange, read:api_configuration
 
 |<<view-api-instance-details,view_api_instance_details>>
 |read:exchange, read:api_configuration
@@ -182,7 +188,10 @@ See xref:getting-started-platform.adoc[Get Started with MuleSoft Platform MCP Se
 |<<search-repository-knowledge,search_repository_knowledge>>
 |None
 
-.8+s|MCP Servers
+.10+s|MCP Servers
+|<<delete-mcp-server,delete_mcp_server>>
+|read:api_configuration, manage:api_configuration
+
 |<<get-mcp-server-state,get_mcp_server_state>>
 |read:exchange, read:api_configuration
 
@@ -198,6 +207,9 @@ See xref:getting-started-platform.adoc[Get Started with MuleSoft Platform MCP Se
 |<<provision-mcp-server,provision_mcp_server>>
 |edit:exchange, read:organization, view:access_controls, manage:api_configuration, manage:api_policies, read:servers, manage:api_proxies
 
+|<<register-mcp-server,register_mcp_server>>
+|edit:exchange
+
 |<<resume-provision-job,resume_provision_job>>
 |edit:exchange
 
@@ -207,9 +219,12 @@ See xref:getting-started-platform.adoc[Get Started with MuleSoft Platform MCP Se
 |<<view-mcp-server-details,view_mcp_server_details>>
 |read:exchange, read:api_configuration
 
-.2+s|Agents
+.3+s|Agents
 |<<list-agents,list_agents>>
 |read:exchange
+
+|<<register-agent,register_agent>>
+|edit:exchange
 
 |<<view-agent-details,view_agent_details>>
 |read:exchange, read:api_configuration (when enriching deployed API-instance details)
@@ -672,6 +687,87 @@ NOTE: You must provide either (`secret_group_name` and`secret_name`) or (`secret
   "environmentId": "env-uuid",
   "exists": false,
   "error": "Secret 'my-api-key' not found in group 'My Group'."
+}
+----
+
+[[create-api-instance]]
+== create_api_instance
+
+Create and deploy an API Manager instance on an Omni Gateway for an existing API, agent, or MCP server asset.
+
+[%header,cols="1,3,1"]
+|===
+|Parameter |Description |Required
+
+|`asset_id`
+|Exchange asset ID of an existing API, agent, or MCP server (string).
+|Yes
+
+|`asset_version`
+|Asset version to deploy (string). Defaults to the newest version.
+|No
+
+|`base_path`
+|Path the gateway listens on, starting with `/`. For example, `/orders` (string).
+|Yes
+
+|`client_provider_id`
+|Client identity provider name or ID (string). Required only when the environment has more than one client provider.
+|No
+
+|`environment_id`
+|Anypoint environment name or ID (string). If you provide a name, the tool looks up the ID.
+|Yes
+
+|`instance_label`
+|Label for the instance (string).
+|No
+
+|`port`
+|Gateway listener port (integer). Defaults to `8081`.
+|No
+
+|`target_id`
+|Gateway name or ID in the environment (string). If you provide a name, the tool looks up the ID. The gateway must be running.
+|Yes
+
+|`upstream_url`
+|HTTP or HTTPS URL that the gateway forwards traffic to (string). For an MCP server, use its base URL without the `/mcp` path.
+|Yes
+
+|===
+
+.Example request
+[source,json]
+----
+{
+  "name": "create_api_instance",
+  "arguments": {
+    "asset_id": "shipping-mcp",
+    "environment_id": "<environment_id>",
+    "target_id": "<gateway_name_or_id>",
+    "upstream_url": "https://shipping.internal.example.com",
+    "base_path": "/shipping",
+    "port": 8081
+  }
+}
+----
+
+.Example response
+[source,json]
+----
+{
+  "tool": "create_api_instance",
+  "organizationId": "<organization_id>",
+  "environmentId": "<environment_id>",
+  "success": true,
+  "instanceId": 4436582,
+  "assetId": "shipping-mcp",
+  "assetVersion": "1.0.0",
+  "endpointType": "mcp",
+  "targetId": "<gateway_id>",
+  "clientProviderId": null,
+  "clientProviderName": null
 }
 ----
 
@@ -1150,6 +1246,55 @@ Delete one governance strategy by strategy id.
 {
   "strategyId": "gs_5e2f9a18",
   "deleted": true
+}
+----
+
+[[delete-mcp-server]]
+== delete_mcp_server
+
+Delete the API Manager instance of an MCP server. This does not delete the The Exchange asset.
+
+[%header,cols="1,3,1"]
+|===
+|Parameter |Description |Required
+
+|`api_id`
+|API Manager instance ID of the MCP server, from `get_mcp_server_state` (integer).
+|Yes
+
+|`asset_id`
+|Exchange asset ID of the MCP server (string). Must match the instance.
+|Yes
+
+|`environment_id`
+|Anypoint environment ID, from `list_omni_gateway_environments` (string).
+|Yes
+
+|===
+
+.Example request
+[source,json]
+----
+{
+  "name": "delete_mcp_server",
+  "arguments": {
+    "environment_id": "<environment_id>",
+    "api_id": 4436258,
+    "asset_id": "shipping-mcp"
+  }
+}
+----
+
+.Example response
+[source,json]
+----
+{
+  "tool": "delete_mcp_server",
+  "organizationId": "<organization_id>",
+  "environmentId": "<environment_id>",
+  "success": true,
+  "apiId": 4436258,
+  "assetId": "shipping-mcp"
 }
 ----
 
@@ -4323,6 +4468,211 @@ Load policy options for one asset instance. Returns only policies that are not a
   "policyNameHint": "rate",
   "policies": [{ "templateId": "<template_id>", "name": "<policy_name>" }],
   "via": "apim_universal"
+}
+----
+
+[[register-agent]]
+== register_agent
+
+Register an agent manually in your organization when the scanners did not discover it. Checks for an existing agent with the same name, using only the top search results.
+
+[%header,cols="1,3,1"]
+|===
+|Parameter |Description |Required
+
+|`agent_card_json`
+|Agent2Agent (A2A) agent card as JSON text (string).
+|No
+
+|`description`
+|Short description of the agent (string).
+|No
+
+|`dry_run`
+|Validate the request without creating the asset (boolean). Defaults to `false`.
+|No
+
+|`name`
+|Display name of the agent (string).
+|Yes
+
+|`platform`
+|Where the agent runs. Supported values: `MuleSoft`, `Agentforce`, `Other`. Defaults to `MuleSoft` (string).
+|No
+
+|`tags`
+|Comma-separated tags (string).
+|No
+
+|===
+
+.Example request
+[source,json]
+----
+{
+  "name": "register_agent",
+  "arguments": {
+    "name": "Support Triage Agent",
+    "platform": "Agentforce",
+    "description": "Classifies incoming support tickets.",
+    "tags": "support,tier1"
+  }
+}
+----
+
+.Example response
+[source,json]
+----
+{
+  "tool": "register_agent",
+  "organizationId": "<organization_id>",
+  "success": true,
+  "dryRun": false,
+  "assetId": "support-triage-agent",
+  "name": "Support Triage Agent",
+  "urn": "urn:ms:<organization_id>:api-project::support-triage-agent/v1"
+}
+----
+
+[[register-api]]
+== register_api
+
+Register an API manually in your organization from a single spec file. Checks for an existing API with the same name, using only the top search results.
+
+NOTE: This tool doesn't support ZIP or multi-file specs. To register an API from one of these specs, use the Register API page in the console.
+
+[%header,cols="1,3,1"]
+|===
+|Parameter |Description |Required
+
+|`api_subtype`
+|Type of API. Supported values: `rest-api`, `soap-api`, `graphql`, `grpc-api`, `evented-api`, `http-api`. Defaults to `rest-api` (string).
+|No
+
+|`description`
+|Short description of the API (string).
+|No
+
+|`dry_run`
+|Validate the request without creating the asset (boolean). Defaults to `false`.
+|No
+
+|`name`
+|Display name of the API (string).
+|Yes
+
+|`spec_format`
+|Format of the spec. Supported values: `json`, `yaml`, `raml`, `wsdl`, `xml`, `graphql`, `proto`. When empty, the format is detected from `spec_text` (string).
+|No
+
+|`spec_text`
+|Full text of one spec file (string). Required for every `api_subtype` except `http-api`. Leave empty for `http-api`.
+|Conditional
+
+|`tags`
+|Comma-separated tags (string).
+|No
+
+|===
+
+.Example request
+[source,json]
+----
+{
+  "name": "register_api",
+  "arguments": {
+    "name": "Orders API",
+    "api_subtype": "rest-api",
+    "spec_text": "openapi: 3.0.0\ninfo:\n  title: Orders API\n  version: 1.0.0\npaths: {}",
+    "description": "Manages customer orders.",
+    "tags": "orders,sales"
+  }
+}
+----
+
+.Example response
+[source,json]
+----
+{
+  "tool": "register_api",
+  "organizationId": "<organization_id>",
+  "success": true,
+  "dryRun": false,
+  "assetId": "orders-api",
+  "name": "Orders API",
+  "urn": "urn:ms:<organization_id>:api-project::orders-api/v1",
+  "apiSubtype": "rest-api"
+}
+----
+
+[[register-mcp-server]]
+== register_mcp_server
+
+Register an MCP server manually in your organization. Checks for an existing MCP server with the same name, using only the top search results.
+
+NOTE: This tool doesn't support MCP servers that require OAuth. To register one of these servers, use the Register MCP Server page in the console.
+
+[%header,cols="1,3,1"]
+|===
+|Parameter |Description |Required
+
+|`description`
+|Short description of the MCP server (string).
+|No
+
+|`dry_run`
+|Validate the request without creating the asset (boolean). Defaults to `false`.
+|No
+
+|`mcp_schema_json`
+|MCP server schema as JSON text (string). Use this or `mcp_url`, not both. The registry requires a `transport` object, for example `{"kind": "streamableHttp", "path": "/mcp"}`, and rejects a `serverInfo` key. A dry run doesn't check the schema.
+|No
+
+|`mcp_url`
+|Public MCP server URL that requires no authentication (string). Use this or `mcp_schema_json`, not both.
+|No
+
+|`name`
+|Display name of the MCP server (string).
+|Yes
+
+|`platform`
+|Where the MCP server runs. Supported values: `MuleSoft`, `Agentforce`, `Other`. Defaults to `MuleSoft` (string).
+|No
+
+|`tags`
+|Comma-separated tags (string).
+|No
+
+|===
+
+.Example request
+[source,json]
+----
+{
+  "name": "register_mcp_server",
+  "arguments": {
+    "name": "payroll-mcp",
+    "mcp_schema_json": "{\"transport\": {\"kind\": \"streamableHttp\", \"path\": \"/mcp\"}}",
+    "platform": "MuleSoft",
+    "description": "Exposes payroll operations.",
+    "tags": "payroll,hr",
+    "dry_run": true
+  }
+}
+----
+
+.Example response
+[source,json]
+----
+{
+  "tool": "register_mcp_server",
+  "organizationId": "<organization_id>",
+  "success": true,
+  "dryRun": true,
+  "assetId": "payroll-mcp",
+  "name": "payroll-mcp",
+  "urn": "urn:ms:<organization_id>:api-project::payroll-mcp/v1"
 }
 ----
 
