@@ -1252,7 +1252,7 @@ Delete one governance strategy by strategy id.
 [[delete-mcp-server]]
 == delete_mcp_server
 
-Delete the API Manager instance of an MCP server. This does not delete the The Exchange asset.
+Delete the API Manager instance of an MCP server. This doesn't delete the Exchange asset.
 
 [%header,cols="1,3,1"]
 |===
