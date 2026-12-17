@@ -51,6 +51,9 @@ a|
 * xref:reference-mcp-tools-platform.adoc#get-provision-status[get_provision_status]
 * xref:reference-mcp-tools-platform.adoc#get-trusted-mcp-catalog[get_trusted_mcp_catalog]
 * xref:reference-mcp-tools-platform.adoc#provision-mcp-server[provision_mcp_server]
+* xref:reference-mcp-tools-platform.adoc#register-agent[register_agent]
+* xref:reference-mcp-tools-platform.adoc#register-api[register_api]
+* xref:reference-mcp-tools-platform.adoc#register-mcp-server[register_mcp_server]
 * xref:reference-mcp-tools-platform.adoc#resume-provision-job[resume_provision_job]
 * xref:reference-mcp-tools-platform.adoc#update-mcp-server[update_mcp_server]
 
@@ -95,8 +98,10 @@ a|
 `manage:apis`
 a|
 * xref:reference-mcp-tools-platform.adoc#apply-policy-to-instance[apply_policy_to_instance]
+* xref:reference-mcp-tools-platform.adoc#create-api-instance[create_api_instance]
 * xref:reference-mcp-tools-platform.adoc#create-automated-policy-strategy[create_automated_policy_strategy]
 * xref:reference-mcp-tools-platform.adoc#delete-automated-policy-strategy[delete_automated_policy_strategy]
+* xref:reference-mcp-tools-platform.adoc#delete-mcp-server[delete_mcp_server]
 |===
 
 === Anypoint Monitoring
